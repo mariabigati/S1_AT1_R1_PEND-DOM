@@ -51,7 +51,7 @@ cpf.addEventListener("input", ()=> {
 formRegister.addEventListener("submit", (e) => {
   e.preventDefault();
   checkIdade();
-  checkIdade();
+  checkCpf();
   alert("Existem campos vazios e/ou incorretos! Por favor, envie todos os dados para se registrar.")
 })
 
@@ -74,8 +74,18 @@ const checkIdade = () => {
 const checkCpf = () => {
   const regexCpf = /^\d{3}\.\d{3}\.\d{3}\-\d{2}$/
   if(!regexCpf.test(cpf.value)) {
-     alert("O CPF está inválido!");
+     const erroExistente = document.getElementById("alertaErrCpf");
+
+    if (erroExistente) {
+        erroExistente.remove();
+    }
+
+    const alertaErrCpf = document.createElement("span");
+    alertaErrCpf.setAttribute("id", "alertaErrCpf")
+    alertaErrCpf.innerHTML = "O CPF está incorreto"
+    cpf.after(alertaErrCpf);
   }
-}
+  }
+
 
 
